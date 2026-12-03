@@ -2,13 +2,13 @@ import {
   Directive,
   ElementRef,
   HostListener,
+  input,
   Input,
   Renderer2,
 } from '@angular/core';
 
 @Directive({
   selector: '[appHover]',
-  standalone: true,
 })
 export class HoverColorDirective {
   private isHovered = false;

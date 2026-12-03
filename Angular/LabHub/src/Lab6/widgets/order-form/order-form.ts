@@ -20,7 +20,6 @@ import { CommonModule } from '@angular/common';
 import { startWith, map, tap, of } from 'rxjs';
 import { toSignal } from '@angular/core/rxjs-interop';
 
-import { Product } from '@/Lab6/features/order/models/product.model';
 import { PRODUCTS } from '@/Lab6/features/order/order.data';
 import { PromoService } from '@/Lab6/features/order/promo.service';
 import { minItemsValidator } from '@/Lab6/shared/validators/min-items.validator';
@@ -32,7 +31,6 @@ type OrderItemForm = FormGroup<{
 
 @Component({
   selector: 'app-order-form',
-  standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './order-form.html',
   styleUrl: './order-form.scss',
@@ -110,12 +108,12 @@ export class OrderForm {
   );
 
   readonly subtotal = computed(() => {
-  return this.itemsValue().reduce((total, item) => {
-    const product = this.products.find(p => p.id === item.productId);
+    return this.itemsValue().reduce((total, item) => {
+      const product = this.products.find(p => p.id === item.productId);
 
-    return total + (product?.price ?? 0) * (item.quantity ?? 0);
-  }, 0);
-});
+      return total + (product?.price ?? 0) * (item.quantity ?? 0);
+    }, 0);
+  });
 
   readonly discountAmount = computed(
     () => this.subtotal() * this.promoDiscount(),
